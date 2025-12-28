@@ -1,264 +1,279 @@
 [
   {
     "id": "TC001",
-    "title": "AI Model Loading Success",
-    "description": "Verify that the AI model loads successfully within the browser and the loading status updates visibly to the user.",
+    "title": "AI Model Loading Successful",
+    "description": "Verify that the WebLLM AI model loads successfully in the browser and updates the loading state visibly to the user.",
     "category": "functional",
     "priority": "High",
     "steps": [
       {
         "type": "action",
-        "description": "Navigate to the application homepage to trigger AI model loading."
+        "description": "Navigate to the application main page."
       },
       {
         "type": "assertion",
-        "description": "Check that a visible loading indicator is displayed while the WebLLM AI model is initializing."
+        "description": "Check that the AI model loading indicator is visible."
       },
       {
         "type": "assertion",
-        "description": "Confirm the loading indicator changes to a ready state once the AI model has fully loaded."
+        "description": "Wait for the WebLLM model loading process to complete."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that the loading indicator changes to a ready state or disappears."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm that the AI model is initialized and available for interaction."
       }
     ]
   },
   {
     "id": "TC002",
     "title": "AI Model Loading Failure Handling",
-    "description": "Verify the application's behavior when AI model loading fails including displaying an appropriate error message.",
+    "description": "Verify the application behavior when the WebLLM AI model fails to load, including visible error messaging.",
     "category": "error handling",
     "priority": "High",
     "steps": [
       {
         "type": "action",
-        "description": "Simulate failure or interruption during WebLLM AI model loading process."
+        "description": "Simulate failure of the WebLLM AI model to load (e.g., network failure or corrupt model)."
+      },
+      {
+        "type": "action",
+        "description": "Navigate to the application main page."
       },
       {
         "type": "assertion",
-        "description": "Ensure that the user is shown a clear error message indicating the loading failure."
+        "description": "Check that the loading indicator is visible initially."
       },
       {
         "type": "assertion",
-        "description": "Confirm that no chat interaction is possible until the model is successfully loaded or the error is resolved."
+        "description": "Confirm that an error message or notification about model loading failure is displayed to the user."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that further interactions with the AI interviewer are disabled or appropriately handled."
       }
     ]
   },
   {
     "id": "TC003",
-    "title": "Successful Message Exchange with AI Interviewer",
-    "description": "Validate that users can send messages to the AI interviewer and receive appropriate AI-generated responses without errors or lag.",
+    "title": "Successful User-AI Interview Chat Interaction",
+    "description": "Verify that the user can send messages to the AI interviewer and receive responses in a seamless and timely manner.",
     "category": "functional",
     "priority": "High",
     "steps": [
       {
         "type": "action",
-        "description": "Load the application and wait for the AI model to be ready."
+        "description": "Ensure the AI model is loaded and ready."
       },
       {
         "type": "action",
-        "description": "Type a valid interview question or response in the chat input field."
+        "description": "Open a new interview session."
       },
       {
         "type": "action",
-        "description": "Send the message to the AI interviewer."
+        "description": "Input a question or statement in the chat input field."
+      },
+      {
+        "type": "action",
+        "description": "Press the send button or submit the message."
       },
       {
         "type": "assertion",
-        "description": "Verify that the sent message appears in the chat window."
+        "description": "Verify that the user's message appears in the chat message list."
       },
       {
         "type": "assertion",
-        "description": "Confirm the AI interviewer generates and displays a relevant feedback message in response."
+        "description": "Verify that the AI interviewer generates and displays an appropriate response."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm that the response is received within an acceptable timeframe without lag."
       }
     ]
   },
   {
     "id": "TC004",
-    "title": "Chat Input Validation and Error Handling",
-    "description": "Check input validation in the chat field, including handling empty messages or unsupported characters, and verify proper error feedback.",
+    "title": "Error Handling for Empty or Invalid Chat Input",
+    "description": "Ensure the chat input does not accept empty submissions and handles invalid input gracefully.",
     "category": "error handling",
     "priority": "Medium",
     "steps": [
       {
         "type": "action",
-        "description": "Attempt to send an empty message in the chat input."
-      },
-      {
-        "type": "assertion",
-        "description": "Ensure the application prevents sending empty messages and displays a validation warning."
+        "description": "Focus on the chat input field."
       },
       {
         "type": "action",
-        "description": "Attempt to send messages containing unsupported or special characters."
+        "description": "Attempt to submit an empty message."
       },
       {
         "type": "assertion",
-        "description": "Verify that either the input sanitizes invalid characters or provides user feedback about unsupported input."
+        "description": "Verify that the submission is blocked or ignored."
+      },
+      {
+        "type": "assertion",
+        "description": "Check for any appropriate user feedback or error message for empty input."
+      },
+      {
+        "type": "action",
+        "description": "Input invalid content such as extremely long strings or unsupported characters."
+      },
+      {
+        "type": "action",
+        "description": "Submit the invalid message."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm that the app handles this gracefully without crashing or freezing."
       }
     ]
   },
   {
     "id": "TC005",
-    "title": "Interview Feedback Generation Accuracy",
-    "description": "Verify that interview feedback generated by AI after chats is contextually appropriate and displayed to the user correctly.",
+    "title": "AI Generated Interview Feedback Display",
+    "description": "Verify that the AI correctly generates and displays interview feedback after interaction.",
     "category": "functional",
     "priority": "High",
     "steps": [
       {
         "type": "action",
-        "description": "Conduct a simulated interview session by exchanging multiple messages with AI."
+        "description": "Complete a series of question and answer interactions with the AI interviewer."
       },
       {
         "type": "action",
-        "description": "Trigger feedback generation at the conclusion of the interaction."
+        "description": "Trigger the feedback generation process (if automatic, wait until it is displayed)."
       },
       {
         "type": "assertion",
-        "description": "Validate that the feedback message relates correctly to the conversation context."
+        "description": "Verify that interview feedback is generated by the AI and displayed clearly in the UI."
       },
       {
         "type": "assertion",
-        "description": "Confirm feedback is visibly presented to the user in the chat interface."
+        "description": "Ensure feedback content matches the context of the preceding interview messages."
       }
     ]
   },
   {
     "id": "TC006",
-    "title": "Interview Session Storage in IndexedDB",
-    "description": "Validate that interview sessions are saved properly to IndexedDB after each interaction and no data loss occurs.",
+    "title": "Interview Session Data Storage in IndexedDB",
+    "description": "Verify that interview sessions are stored locally in IndexedDB after completion or during active interaction without data loss.",
     "category": "functional",
     "priority": "High",
     "steps": [
       {
         "type": "action",
-        "description": "Complete a full interview session with multiple chat exchanges."
-      },
-      {
-        "type": "assertion",
-        "description": "Check that the entire session including messages and feedback is stored in IndexedDB."
+        "description": "Perform an interview session with multiple message exchanges."
       },
       {
         "type": "action",
-        "description": "Simulate abrupt browser closure or refresh."
+        "description": "Finish the session or wait for automatic save triggers."
       },
       {
         "type": "assertion",
-        "description": "Confirm that all session data is intact without corruption or loss after reloading the application."
+        "description": "Access IndexedDB storage to verify the interview session data is persisted correctly."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm the data structure and content integrity of the stored session."
       }
     ]
   },
   {
     "id": "TC007",
-    "title": "Retrieve and Display Interview Session History",
-    "description": "Verify that users can retrieve previous interview sessions from IndexedDB and view them correctly in the UI.",
+    "title": "Interview Session History Retrieval and Display",
+    "description": "Verify that users can view and resume previously saved interview sessions from IndexedDB without data corruption.",
     "category": "functional",
     "priority": "High",
     "steps": [
       {
         "type": "action",
-        "description": "Open the application and access session history section."
-      },
-      {
-        "type": "assertion",
-        "description": "Ensure all previously saved interview sessions are listed from IndexedDB."
+        "description": "Start the application and navigate to the interview session history view."
       },
       {
         "type": "action",
-        "description": "Select a past session to view details."
+        "description": "Select a previously saved interview session from the list."
       },
       {
         "type": "assertion",
-        "description": "Validate that the full chat history and feedback for the session are displayed accurately."
+        "description": "Confirm that the full conversation and feedback of the selected session are correctly loaded and displayed."
+      },
+      {
+        "type": "assertion",
+        "description": "Resume interaction from the loaded session and verify the chat behaves normally."
       }
     ]
   },
   {
     "id": "TC008",
-    "title": "Session History Data Integrity on Multiple Sessions",
-    "description": "Ensure multiple sessions are saved and retrieved without overlapping or corruption, maintaining clear separation of interview data.",
+    "title": "Edge Case: Large Number of Sessions in IndexedDB",
+    "description": "Verify application performance and stability when storing and loading a very large number of interview sessions from IndexedDB.",
     "category": "functional",
-    "priority": "High",
+    "priority": "Medium",
     "steps": [
       {
         "type": "action",
-        "description": "Conduct and save multiple distinct interview sessions."
-      },
-      {
-        "type": "assertion",
-        "description": "Verify each session is saved with unique identifiers and stored separately in IndexedDB."
+        "description": "Populate IndexedDB with a large number (e.g., hundreds) of interview session records."
       },
       {
         "type": "action",
-        "description": "Load session history and open each saved interview."
+        "description": "Navigate to the session history UI."
       },
       {
         "type": "assertion",
-        "description": "Confirm each session displays its own accurate messages and feedback without data mix-up."
+        "description": "Confirm that the list of sessions loads without significant delay or UI freezing."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to load and resume multiple sessions successively."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that the application remains stable without data loss or corruption."
       }
     ]
   },
   {
     "id": "TC009",
-    "title": "State Management Consistency via Zustand",
-    "description": "Validate that the Zustand store correctly manages the interview session state including chat messages and AI model loading status.",
+    "title": "UI and State Separation Verification",
+    "description": "Verify that all UI components are properly separated from the business logic through custom hooks and state management using Zustand.",
     "category": "functional",
     "priority": "Medium",
     "steps": [
       {
         "type": "action",
-        "description": "Start the application and observe the initial Zustand store state."
-      },
-      {
-        "type": "action",
-        "description": "Perform chat interactions triggering state changes."
+        "description": "Inspect the chat message list and input components for separation of concerns."
       },
       {
         "type": "assertion",
-        "description": "Ensure Zustand store updates correctly to reflect new messages and AI model readiness."
-      },
-      {
-        "type": "action",
-        "description": "Inspect that state mutations follow project architecture guidelines with no direct mutations outside of Zustand."
+        "description": "Validate that UI-only code exists in components and business logic is handled via Zustand stores or custom hooks."
       },
       {
         "type": "assertion",
-        "description": "Confirm state resets or persists as per session lifecycle requirements."
+        "description": "Trigger state changes (like sending a message) and verify state updates happen via Zustand."
       }
     ]
   },
   {
     "id": "TC010",
-    "title": "Separation of UI Components and Business Logic",
-    "description": "Check that UI components are cleanly separated from business logic by using custom hooks and no logic is embedded directly in UI files.",
+    "title": "Code Architecture Compliance Check",
+    "description": "Verify that all code strictly adheres to project architecture guidelines including layer separation and using named exports only.",
     "category": "functional",
     "priority": "Medium",
     "steps": [
       {
         "type": "action",
-        "description": "Review source code of chat related UI components."
+        "description": "Review source code files for adherence to separating UI, business logic, and data access layers."
       },
       {
         "type": "assertion",
-        "description": "Verify that chat components only render and delegate logic to custom hooks (e.g., use-web-llm)."
+        "description": "Check that no default exports are used, only named exports."
       },
       {
         "type": "assertion",
-        "description": "Check that all business logic such as message handling and AI interaction is encapsulated within hooks or stores."
-      }
-    ]
-  },
-  {
-    "id": "TC011",
-    "title": "Code Architecture Compliance - Named Exports",
-    "description": "Ensure all project code files use named exports with no default exports, maintaining the project architecture standard.",
-    "category": "security",
-    "priority": "Low",
-    "steps": [
-      {
-        "type": "action",
-        "description": "Perform static code analysis or manual inspection across the project code files."
-      },
-      {
-        "type": "assertion",
-        "description": "Confirm all exports are named exports and no default exports are present."
+        "description": "Confirm that custom hooks and Zustand are implemented correctly to maintain clean state management."
       }
     ]
   }

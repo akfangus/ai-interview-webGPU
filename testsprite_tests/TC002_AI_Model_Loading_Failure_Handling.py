@@ -48,8 +48,9 @@ async def run_test():
         # Interact with the page elements to simulate user flow
         # --> Assertions to verify final state
         frame = context.pages[-1]
+        await expect(frame.locator('text=AI 면접관 준비 중').first).to_be_visible(timeout=30000)
         await expect(frame.locator('text=모델 로딩에 실패했습니다. WebGPU 지원 브라우저인지 확인해주세요.').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=0%').first).to_be_visible(timeout=30000)
+        await expect(frame.locator('text=면접을 시작해볼까요?').first).not_to_be_visible()
         await asyncio.sleep(5)
     
     finally:

@@ -1096,7 +1096,7 @@ body {
         <div class="metadata-container">
         <div class="metadata-row">
           <div class="metadata-label text-body-medium">Project Name</div>
-          <div class="metadata-value text-body">N/A</div>
+          <div class="metadata-value text-body">my-interview-agent</div>
         </div>
         <div class="metadata-row">
           <div class="metadata-label text-body-medium">Date</div>
@@ -1124,20 +1124,7 @@ body {
             <li><span class="coverage-highlight">0/0</span> of tests passed</li>
             <li><span class="coverage-highlight">Key gaps / risks:</span>
             
-              <p>)</p>
-<ol>
-<li><strong>[Critical] WebLLM 모델 식별 오류</strong>: 현재 사용 중인 모델 ID(<code>Llama-3-8B-Instruct-v0.1-q4f16_1-MLC</code>)가 최신 라이브러리 설정과 일치하지 않거나, 테스트 환경의 WebGPU 지원이 부족하여 오프라인 추론이 동작하지 않았습니다.</li>
-<li><strong>[Major] 테스트 환경 제약</strong>: TestSprite의 웹 테스트 환경에서 WebGPU 및 로컬 파일 시스템 접근 권한이 제한되어 설계된 모든 테스트 케이스를 완벽히 수행하는 데 한계가 있었습니다.</li>
-<li><strong>[Improvement] 정적 코드 분석</strong>: 아키텍처 규칙(Named Export 등) 준수 여부는 CI/CD 파이프라인의 린트 단계에서 강제하는 것이 더 확실합니다.</li>
-</ol>
-<hr>
-<h2>4️⃣ 권장 조치 사항</h2>
-<ul>
-<li><strong>모델 ID 확인</strong>: <code>web-llm</code> 라이브러리의 최신 모델 목록을 확인하여 호환되는 모델 ID로 업데이트가 필요합니다. (예: <code>Llama-3-8B-Instruct-v0.1-q4f16_1-MLC-1k</code>)</li>
-<li><strong>WebGPU 대응</strong>: WebGPU 미지원 기기나 브라우저를 대비하여 &quot;WebGPU 불요 모델(Wasm 전용)&quot; 사용 또는 적절한 폴백(Fallback) 안내를 강화해야 합니다.</li>
-<li><strong>아키텍처 검증</strong>: <code>eslint-plugin-import</code> 등을 활용하여 Named Export 규칙을 선언적으로 관리할 것을 제안합니다.</li>
-</ul>
-
+              N/A
             </li>
 </ul>
         </div>
@@ -1193,7 +1180,7 @@ body {
         </div>
         <div class="metadata-row">
           <div class="metadata-label text-body-medium">Code Repo</div>
-          <div class="metadata-value text-body">N/A</div>
+          <div class="metadata-value text-body">my-interview-agent</div>
         </div>
         <div class="metadata-row">
           <div class="metadata-label text-body-medium">Test Results</div>

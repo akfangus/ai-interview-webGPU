@@ -1,33 +1,47 @@
 {
-  "tech_stack": ["TypeScript", "Next.js 16", "IndexedDB", "WebLLM", "Zustand"],
+  "tech_stack": [
+    "TypeScript",
+    "Next.js",
+    "React",
+    "Zustand",
+    "Dexie.js",
+    "WebLLM",
+    "Tailwind CSS"
+  ],
   "features": [
     {
-      "name": "AI Model Loading",
-      "description": "브라우저 내 WebLLM 모델 초기화 및 로딩 상태 표시",
-      "files": [
-        "src/components/model-loader.tsx",
-        "src/hooks/use-web-llm.ts",
-        "src/workers/ai-worker.ts"
-      ]
+      "name": "AI Engine Integration",
+      "description": "Manages WebLLM engine initialization, Singleton instance sharing, model loading, and chat response generation using Web Workers.",
+      "files": ["src/hooks/use-web-llm.ts", "src/workers/ai-worker.ts"]
     },
     {
-      "name": "Interview Interaction",
-      "description": "사용자와 AI 면접관 간의 채팅 및 피드백 생성",
+      "name": "Global State Management",
+      "description": "Zustand store for managing interview sessions, messages, loading state, and interactions with IndexedDB.",
+      "files": ["src/store/interview-store.ts"]
+    },
+    {
+      "name": "Local Data Persistence",
+      "description": "IndexedDB configuration using Dexie.js to persist interview sessions and messages.",
+      "files": ["src/lib/db.ts"]
+    },
+    {
+      "name": "Chat Interface",
+      "description": "Components for rendering chat history, individual messages (user/assistant), and handling user input.",
       "files": [
         "src/components/chat/message-list.tsx",
-        "src/components/chat/chat-input.tsx",
-        "src/hooks/use-web-llm.ts",
-        "src/store/interview-store.ts"
+        "src/components/chat/message-item.tsx",
+        "src/components/chat/chat-input.tsx"
       ]
     },
     {
-      "name": "Session History",
-      "description": "IndexedDB를 통한 면접 세션 저장 및 불러오기",
-      "files": [
-        "src/components/layout/interview-layout.tsx",
-        "src/lib/db.ts",
-        "src/store/interview-store.ts"
-      ]
+      "name": "Session Management & Layout",
+      "description": "Main layout with sidebar for session history, session creation, and deletion. Includes header with session reset/delete functionality.",
+      "files": ["src/components/layout/interview-layout.tsx", "app/page.tsx"]
+    },
+    {
+      "name": "Model Loader",
+      "description": "UI component to visualize the AI model loading progress and status.",
+      "files": ["src/components/model-loader.tsx"]
     }
   ]
 }
