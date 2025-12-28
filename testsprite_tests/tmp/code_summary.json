@@ -1,0 +1,33 @@
+{
+  "tech_stack": ["TypeScript", "Next.js 16", "IndexedDB", "WebLLM", "Zustand"],
+  "features": [
+    {
+      "name": "AI Model Loading",
+      "description": "브라우저 내 WebLLM 모델 초기화 및 로딩 상태 표시",
+      "files": [
+        "src/components/model-loader.tsx",
+        "src/hooks/use-web-llm.ts",
+        "src/workers/ai-worker.ts"
+      ]
+    },
+    {
+      "name": "Interview Interaction",
+      "description": "사용자와 AI 면접관 간의 채팅 및 피드백 생성",
+      "files": [
+        "src/components/chat/message-list.tsx",
+        "src/components/chat/chat-input.tsx",
+        "src/hooks/use-web-llm.ts",
+        "src/store/interview-store.ts"
+      ]
+    },
+    {
+      "name": "Session History",
+      "description": "IndexedDB를 통한 면접 세션 저장 및 불러오기",
+      "files": [
+        "src/components/layout/interview-layout.tsx",
+        "src/lib/db.ts",
+        "src/store/interview-store.ts"
+      ]
+    }
+  ]
+}

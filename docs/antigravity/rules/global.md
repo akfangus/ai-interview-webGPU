@@ -9,9 +9,33 @@
 - **Styling**: Tailwind CSS (Vanilla CSS 기반, 프리미엄 디자인 지향)
 - **State Management**: Zustand
 - **Data Fetching**: @tanstack/react-query
-- **Icons**: Lucide React
+- **MCP Tools & Guidelines**:
+  - **Context7**: 실시간 최신 API 문서 및 코드 예제 참조용.
+    - _Usage_: 외부 라이브러리(TanStack Query, Next.js 등)의 최신 스펙을 확인하여 구식 API 사용을 방지해야 함.
+  - **Sequential Thinking**: 복잡한 문제의 단계별 사고 및 논리 검증용.
+    - _Usage_: `PLANNING` 단계에서 설계를 시작하기 전, 또는 복잡한 로직의 구현 방향을 결정할 때 최소 3단계 이상의 사고 기록을 권장함.
+  - **TestSprite**: 기능 구현 후 자동 테스트 및 코드 분석용.
+    - _Usage_: `VERIFICATION` 단계에서 `walkthrough.md`를 작성하기 전, 자동화된 테스트 실행 결과나 코드 요약 리포트를 생성하여 품질을 증명함.
 
-## 2. 코딩 컨벤션
+## 2. 에이전트 작업 프로세스 (Agent Workflow)
+
+### PLANNING 단계
+
+- **Context Search**: 라이브러리 활용 시 `Context7`으로 최신 사양을 먼저 확인합니다.
+- **Deep Thinking**: `Sequential Thinking`을 통해 설계의 논리적 결함이나 엣지 케이스를 사전에 탐색합니다.
+- **Execution Plan**: 위 과정을 거쳐 도출된 신뢰도 높은 `implementation_plan.md`를 작성합니다.
+
+### EXECUTION 단계
+
+- **Strict Compliance**: 정의된 명명 규칙 및 레이어링 원칙을 철저히 준수합니다.
+- **Micro-Optimization**: 성능 향상을 위한 메모이제이션과 선언적 패턴을 적용합니다.
+
+### VERIFICATION 단계
+
+- **Automated Testing**: `TestSprite`를 활용하여 구현된 로직의 정적/동적 유효성을 검토합니다.
+- **Proof of Work**: 테스트 결과 및 시각적 증거(스크린샷/녹화)를 포함한 `walkthrough.md`를 작성합니다.
+
+## 3. 코딩 컨벤션
 
 ### 명명 규칙
 

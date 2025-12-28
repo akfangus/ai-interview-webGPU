@@ -1,0 +1,16 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "executionArgs": {
+    "projectName": "my-interview-agent",
+    "projectPath": "/Users/a2485/Desktop/lee/my-interview-agent",
+    "testIds": [],
+    "additionalInstruction": "AI 모델 로딩바가 정상적으로 표시되는지, 그리고 채팅 메시지 전송 후 AI의 응답 대기 상태(로딩 인디케이터)가 나타나는지 중점적으로 확인해줘. WebLLM 모델은 로딩에 시간이 걸릴 수 있으므로 타임아웃 설정을 넉넉하게 해줘.",
+    "envs": {
+      "API_KEY": "sk-user-BRFKRBHbNLDHPQx2GRQwuFU8x8hDKTNr27Lbz5xIeR-4_C-8QZludMcZscHQMLg90fLDdL-3Y55GYZUHYVPFC0ZwRj6SNZQtU8A4o8Put07rH0yn7GObxAMV3cTHeUZJx3w"
+    }
+  },
+  "proxy": "http://3feff640-966f-4572-9485-6bec971ec542:ivtflYHI0GrZpeK2kGrHjZTzJuqWoJG4@tun.testsprite.com:8080"
+}
